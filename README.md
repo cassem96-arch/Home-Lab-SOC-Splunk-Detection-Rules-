@@ -11,6 +11,16 @@ A small, fully reproducible SOC lab. Three real attacks were run against a Linux
 
 > **Architecture note:** The lab host is a cloud Linux machine without VirtualBox or nested virtualization. So the "victim VM" is a separate Linux network namespace, with its own interface, IP, SSH daemon and user account, connected to the Splunk/attacker host by a virtual Ethernet link. It shares the host kernel. Steps to rebuild the same lab with a **VirtualBox VM** on a desktop PC are in [docs/virtualbox_setup.md](docs/virtualbox_setup.md).
 
+## At a glance
+
+| | |
+|---|---|
+| **Goal** | Detect real attacks in Linux logs with SIEM detection rules, the core SOC analyst skill. |
+| **Method** | Ran 3 attack simulations (SSH brute force, Nmap port scan, EICAR drop) against an isolated Linux victim, sent its auth, network and FIM logs to Splunk Enterprise 10.0.0 (index `soc_lab`), and wrote 3 scheduled SPL rules mapped to MITRE ATT&CK. |
+| **Findings** | All 3 rules fired on the real run (12 Dec 2026, UTC):<br>• 12 `Failed password` events for `svc_backup` from 10.66.0.1 in 32.7 s (T1110.001)<br>• 200 distinct TCP ports (1-200) probed, threshold 20 in 60 s (T1046)<br>• EICAR file flagged by SHA-256 and ClamAV `Eicar-Test-Signature` (T1204.002)<br>Proof: [evidence/fired_alerts.json](evidence/fired_alerts.json) |
+| **Screenshot** | SOC dashboard below and in [Screenshots](#screenshots)<br>![SOC dashboard](screenshots/01_soc_dashboard.png) |
+| **How to run** | See [Reproduce](#reproduce): `install_splunk.sh` → `setup_victim_netns.sh` → `simulate_attacks.sh`. |
+
 ## Results (real run, 12 Dec 2026, UTC)
 | Rule | MITRE | Observed | Alert |
 |---|---|---|---|
