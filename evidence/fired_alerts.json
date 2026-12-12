@@ -1,0 +1,35 @@
+[
+ {
+  "savedsearch_name": "SOC_Rule_01_Brute_Force_Failed_SSH_Logins",
+  "trigger_time_rendered": "2026-12-12 06:28:51 UTC",
+  "trigger_time": 1797056931,
+  "sid": "socadmin__socadmin__search__RMD53f742639e7ac9baa_at_1797056931_4",
+  "severity": 4,
+  "triggered_alerts": 1,
+  "alert_type": "historical",
+  "digest_mode": false,
+  "expiration_time_rendered": "2026-12-19 06:28:51 UTC"
+ },
+ {
+  "savedsearch_name": "SOC_Rule_02_Nmap_Port_Scan_Detection",
+  "trigger_time_rendered": "2026-12-12 06:28:51 UTC",
+  "trigger_time": 1797056931,
+  "sid": "socadmin__socadmin__search__RMD5f02a7fa7ea422366_at_1797056931_5",
+  "severity": 4,
+  "triggered_alerts": 1,
+  "alert_type": "historical",
+  "digest_mode": false,
+  "expiration_time_rendered": "2026-12-19 06:28:51 UTC"
+ },
+ {
+  "savedsearch_name": "SOC_Rule_03_EICAR_Malware_Hash_Detection",
+  "trigger_time_rendered": "2026-12-12 06:28:51 UTC",
+  "trigger_time": 1797056931,
+  "sid": "socadmin__socadmin__search__RMD53bd417d76591a296_at_1797056931_6",
+  "severity": 5,
+  "triggered_alerts": 1,
+  "alert_type": "historical",
+  "digest_mode": false,
+  "expiration_time_rendered": "2026-12-19 06:28:51 UTC"
+ }
+]

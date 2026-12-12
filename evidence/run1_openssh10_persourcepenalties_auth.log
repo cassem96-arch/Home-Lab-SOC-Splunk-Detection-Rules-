@@ -1,0 +1,13 @@
+2026-12-12T06:24:22.085452+00:00 victim-linux-01 sshd-session[281477]: Failed password for svc_backup from 10.66.0.1 port 56258 ssh2
+2026-12-12T06:24:24.743289+00:00 victim-linux-01 sshd-session[281509]: Failed password for svc_backup from 10.66.0.1 port 56264 ssh2
+2026-12-12T06:24:27.343127+00:00 victim-linux-01 sshd-session[281544]: Failed password for svc_backup from 10.66.0.1 port 56274 ssh2
+2026-12-12T06:24:29.879978+00:00 victim-linux-01 sshd-session[281569]: Failed password for svc_backup from 10.66.0.1 port 57336 ssh2
+2026-12-12T06:24:32.679843+00:00 victim-linux-01 sshd-session[281612]: Failed password for svc_backup from 10.66.0.1 port 57340 ssh2
+2026-12-12T06:24:35.944365+00:00 victim-linux-01 sshd-session[281647]: Failed password for svc_backup from 10.66.0.1 port 57356 ssh2
+2026-12-12T06:24:39.591977+00:00 victim-linux-01 sshd-session[281678]: Failed password for svc_backup from 10.66.0.1 port 35680 ssh2
+2026-12-12T06:24:40.506624+00:00 victim-linux-01 sshd[279078]: drop connection #0 from [10.66.0.1]:35684 on [10.66.0.10]:22 penalty: failed authentication
+2026-12-12T06:24:41.013221+00:00 victim-linux-01 sshd[279078]: drop connection #0 from [10.66.0.1]:35686 on [10.66.0.10]:22 penalty: failed authentication
+2026-12-12T06:24:41.519893+00:00 victim-linux-01 sshd[279078]: drop connection #0 from [10.66.0.1]:35692 on [10.66.0.10]:22 penalty: failed authentication
+2026-12-12T06:24:42.026417+00:00 victim-linux-01 sshd[279078]: drop connection #0 from [10.66.0.1]:35708 on [10.66.0.10]:22 penalty: failed authentication
+2026-12-12T06:24:42.533110+00:00 victim-linux-01 sshd[279078]: drop connection #0 from [10.66.0.1]:35724 on [10.66.0.10]:22 penalty: failed authentication
+2026-12-12T06:24:56.064747+00:00 victim-linux-01 sshd[279078]: drop connection #0 from [10.66.0.1]:47946 on [10.66.0.10]:22 penalty: failed authentication

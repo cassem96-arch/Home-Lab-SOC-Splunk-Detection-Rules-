@@ -1,0 +1,13 @@
+Port 22
+ListenAddress 10.66.0.10
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+UsePAM yes
+PermitRootLogin no
+MaxAuthTries 3
+SyslogFacility AUTH
+LogLevel INFO
+PidFile /run/victim-sshd.pid
+PerSourcePenalties no

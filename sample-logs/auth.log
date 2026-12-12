@@ -1,0 +1,36 @@
+2026-12-12T06:26:22.771233+00:00 victim-linux-01 sshd-session[283678]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:24.251957+00:00 victim-linux-01 sshd-session[283678]: Failed password for svc_backup from 10.66.0.1 port 54876 ssh2
+2026-12-12T06:26:24.906373+00:00 victim-linux-01 sshd-session[283678]: Connection closed by authenticating user svc_backup 10.66.0.1 port 54876 [preauth]
+2026-12-12T06:26:25.505689+00:00 victim-linux-01 sshd-session[283702]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:27.350478+00:00 victim-linux-01 sshd-session[283702]: Failed password for svc_backup from 10.66.0.1 port 54886 ssh2
+2026-12-12T06:26:27.654571+00:00 victim-linux-01 sshd-session[283702]: Connection closed by authenticating user svc_backup 10.66.0.1 port 54886 [preauth]
+2026-12-12T06:26:28.254553+00:00 victim-linux-01 sshd-session[283748]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:29.683543+00:00 victim-linux-01 sshd-session[283748]: Failed password for svc_backup from 10.66.0.1 port 51964 ssh2
+2026-12-12T06:26:30.402244+00:00 victim-linux-01 sshd-session[283748]: Connection closed by authenticating user svc_backup 10.66.0.1 port 51964 [preauth]
+2026-12-12T06:26:31.006513+00:00 victim-linux-01 sshd-session[283795]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:32.431738+00:00 victim-linux-01 sshd-session[283795]: Failed password for svc_backup from 10.66.0.1 port 51978 ssh2
+2026-12-12T06:26:33.154236+00:00 victim-linux-01 sshd-session[283795]: Connection closed by authenticating user svc_backup 10.66.0.1 port 51978 [preauth]
+2026-12-12T06:26:33.759437+00:00 victim-linux-01 sshd-session[283825]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:36.086840+00:00 victim-linux-01 sshd-session[283825]: Failed password for svc_backup from 10.66.0.1 port 51982 ssh2
+2026-12-12T06:26:38.087159+00:00 victim-linux-01 sshd-session[283825]: Connection closed by authenticating user svc_backup 10.66.0.1 port 51982 [preauth]
+2026-12-12T06:26:38.689593+00:00 victim-linux-01 sshd-session[283943]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:40.379596+00:00 victim-linux-01 sshd-session[283943]: Failed password for svc_backup from 10.66.0.1 port 44508 ssh2
+2026-12-12T06:26:40.838092+00:00 victim-linux-01 sshd-session[283943]: Connection closed by authenticating user svc_backup 10.66.0.1 port 44508 [preauth]
+2026-12-12T06:26:41.441265+00:00 victim-linux-01 sshd-session[283988]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:43.089187+00:00 victim-linux-01 sshd-session[283988]: Failed password for svc_backup from 10.66.0.1 port 44522 ssh2
+2026-12-12T06:26:43.586010+00:00 victim-linux-01 sshd-session[283988]: Connection closed by authenticating user svc_backup 10.66.0.1 port 44522 [preauth]
+2026-12-12T06:26:44.185483+00:00 victim-linux-01 sshd-session[284015]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:45.955835+00:00 victim-linux-01 sshd-session[284015]: Failed password for svc_backup from 10.66.0.1 port 44524 ssh2
+2026-12-12T06:26:46.333996+00:00 victim-linux-01 sshd-session[284015]: Connection closed by authenticating user svc_backup 10.66.0.1 port 44524 [preauth]
+2026-12-12T06:26:46.938618+00:00 victim-linux-01 sshd-session[284051]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:48.480317+00:00 victim-linux-01 sshd-session[284051]: Failed password for svc_backup from 10.66.0.1 port 56024 ssh2
+2026-12-12T06:26:49.086073+00:00 victim-linux-01 sshd-session[284051]: Connection closed by authenticating user svc_backup 10.66.0.1 port 56024 [preauth]
+2026-12-12T06:26:49.684314+00:00 victim-linux-01 sshd-session[284087]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:51.587962+00:00 victim-linux-01 sshd-session[284087]: Failed password for svc_backup from 10.66.0.1 port 56030 ssh2
+2026-12-12T06:26:51.834596+00:00 victim-linux-01 sshd-session[284087]: Connection closed by authenticating user svc_backup 10.66.0.1 port 56030 [preauth]
+2026-12-12T06:26:52.440993+00:00 victim-linux-01 sshd-session[284121]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:54.303101+00:00 victim-linux-01 sshd-session[284121]: Failed password for svc_backup from 10.66.0.1 port 56040 ssh2
+2026-12-12T06:26:54.586208+00:00 victim-linux-01 sshd-session[284121]: Connection closed by authenticating user svc_backup 10.66.0.1 port 56040 [preauth]
+2026-12-12T06:26:55.189393+00:00 victim-linux-01 sshd-session[284181]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.66.0.1  user=svc_backup
+2026-12-12T06:26:56.910135+00:00 victim-linux-01 sshd-session[284181]: Failed password for svc_backup from 10.66.0.1 port 56052 ssh2
+2026-12-12T06:26:57.338186+00:00 victim-linux-01 sshd-session[284181]: Connection closed by authenticating user svc_backup 10.66.0.1 port 56052 [preauth]

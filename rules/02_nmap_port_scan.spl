@@ -1,0 +1,14 @@
+```
+SOC_Rule_02_Nmap_Port_Scan_Detection
+MITRE ATT&CK: T1046 Network Service Discovery
+MITRE ATT&CK T1046 Network Service Discovery: >=20 distinct destination TCP ports probed (inbound SYN) from the same source IP within 60 seconds.
+Splunk alert: schedule */5 * * * *, range -24h..now, trigger when number of results > 0, throttle 24h per src_ip, tracked in Triggered Alerts.
+```
+index=soc_lab sourcetype=soc_netflow
+| rex "IP (?<src_ip>\d+\.\d+\.\d+\.\d+)\.(?<src_port>\d+) > (?<dest_ip>\d+\.\d+\.\d+\.\d+)\.(?<dest_port>\d+):"
+| sort 0 _time
+| streamstats time_window=60s dc(dest_port) AS unique_ports_60s by src_ip dest_ip
+| stats max(unique_ports_60s) AS unique_ports_60s dc(dest_port) AS total_unique_ports count AS syn_probes min(_time) AS first_seen max(_time) AS last_seen by src_ip dest_ip host
+| where unique_ports_60s>=20
+| eval duration_sec=round(last_seen-first_seen,2)
+| convert ctime(first_seen) ctime(last_seen)

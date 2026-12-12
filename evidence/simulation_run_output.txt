@@ -1,0 +1,26 @@
+[*] 2026-12-12T06:26:22Z Simulation 1 - SSH brute force (T1110.001): 12 wrong passwords for svc_backup@10.66.0.10
+    attempt 1 failed (expected)
+    attempt 2 failed (expected)
+    attempt 3 failed (expected)
+    attempt 4 failed (expected)
+    attempt 5 failed (expected)
+    attempt 6 failed (expected)
+    attempt 7 failed (expected)
+    attempt 8 failed (expected)
+    attempt 9 failed (expected)
+    attempt 10 failed (expected)
+    attempt 11 failed (expected)
+    attempt 12 failed (expected)
+[*] 2026-12-12T06:26:57Z Simulation 2 - Nmap TCP connect scan (T1046): ports 1-200 on 10.66.0.10
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-12 06:26 UTC
+Nmap scan report for 10.66.0.10
+Host is up (0.000082s latency).
+Not shown: 199 closed tcp ports (conn-refused)
+PORT   STATE SERVICE
+22/tcp open  ssh
+
+Nmap done: 1 IP address (1 host up) scanned in 13.02 seconds
+[*] 2026-12-12T06:27:10Z Simulation 3 - EICAR test file (T1204.002) dropped in /workspace/soc-lab/victim-fs/home/svc_backup/Downloads
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f  /workspace/soc-lab/victim-fs/home/svc_backup/Downloads/invoice_update.com
+44d88612fea8a8f36de82e1278abb02f  /workspace/soc-lab/victim-fs/home/svc_backup/Downloads/invoice_update.com
+[*] 2026-12-12T06:27:10Z Done. The victim's FIM/ClamAV monitor will log the detection; check index=soc_lab in Splunk.

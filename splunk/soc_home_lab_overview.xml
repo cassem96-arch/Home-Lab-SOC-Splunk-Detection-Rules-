@@ -1,0 +1,122 @@
+<form version="1.1" theme="dark">
+  <label>SOC Home Lab Overview</label>
+  <description>Real detections from victim-linux-01 (10.66.0.10): SSH brute force (T1110.001), Nmap port scan (T1046) and EICAR test-malware hash (T1204.002). Data: index=soc_lab.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="tr">
+      <label>Time range</label>
+      <default><earliest>-24h@h</earliest><latest>now</latest></default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <single>
+        <title>Failed SSH Logins</title>
+        <search><query>index=soc_lab sourcetype=linux_secure "Failed password" | stats count</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="drilldown">none</option>
+        <option name="underLabel">Failed password events</option>
+        <option name="rangeColors">["#DC4E41","#DC4E41"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Distinct Ports Scanned</title>
+        <search><query>index=soc_lab sourcetype=soc_netflow | rex "IP (?&lt;src_ip&gt;\d+\.\d+\.\d+\.\d+)\.(?&lt;src_port&gt;\d+) &gt; (?&lt;dest_ip&gt;\d+\.\d+\.\d+\.\d+)\.(?&lt;dest_port&gt;\d+):" | stats dc(dest_port) AS ports</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="drilldown">none</option>
+        <option name="underLabel">unique TCP ports probed</option>
+        <option name="rangeColors">["#F1813F","#F1813F"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Malware Detections</title>
+        <search><query>index=soc_lab sourcetype=soc_malware_fim event_type=file_scan (sha256="275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f" OR md5="44d88612fea8a8f36de82e1278abb02f" OR signature="Eicar*") | stats count</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="drilldown">none</option>
+        <option name="underLabel">EICAR hash / AV hits</option>
+        <option name="rangeColors">["#B83C9E","#B83C9E"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Alerts Fired</title>
+        <search><query>| rest /servicesNS/-/-/alerts/fired_alerts splunk_server=local | search title="SOC_Rule_*" | stats sum(triggered_alert_count) AS fired</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="drilldown">none</option>
+        <option name="underLabel">SOC_Rule_* triggered alerts</option>
+        <option name="rangeColors">["#53A051","#53A051"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Panel 1 - Failed SSH Logins by Source IP &amp; Target User</title>
+        <search><query>index=soc_lab sourcetype=linux_secure "Failed password" | rex "Failed password for (?:invalid user )?(?&lt;user&gt;\S+) from (?&lt;src_ip&gt;[\d\.]+) port (?&lt;src_port&gt;\d+)" | stats count AS failed_attempts min(_time) AS first_seen max(_time) AS last_seen by src_ip user host | eval window_sec=round(last_seen-first_seen,1) | convert ctime(first_seen) ctime(last_seen) | rename user AS target_user | sort - failed_attempts</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+    <panel>
+      <chart>
+        <title>Failed SSH Logins Timeline (5s buckets)</title>
+        <search><query>index=soc_lab sourcetype=linux_secure "Failed password" | rex "Failed password for (?:invalid user )?(?&lt;user&gt;\S+) from (?&lt;src_ip&gt;[\d\.]+) port (?&lt;src_port&gt;\d+)" | bin _time span=5s | stats count AS failed_logins by _time | eval _time=strftime(_time,"%H:%M:%S")</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="charting.chart">column</option>
+        <option name="charting.legend.placement">bottom</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Panel 2 - Nmap Port Scan Activity</title>
+        <search><query>index=soc_lab sourcetype=soc_netflow | rex "IP (?&lt;src_ip&gt;\d+\.\d+\.\d+\.\d+)\.(?&lt;src_port&gt;\d+) &gt; (?&lt;dest_ip&gt;\d+\.\d+\.\d+\.\d+)\.(?&lt;dest_port&gt;\d+):" | eval dest_port=tonumber(dest_port) | sort 0 _time | stats dc(dest_port) AS unique_ports_scanned count AS syn_probes min(dest_port) AS low max(dest_port) AS high list(dest_port) AS ports min(_time) AS first_seen max(_time) AS last_seen by src_ip dest_ip | eval port_range=low."-".high, port_sample=mvjoin(mvindex(mvdedup(ports),0,14),", ")." ...", duration_sec=round(last_seen-first_seen,1) | convert ctime(first_seen) ctime(last_seen) | fields src_ip dest_ip unique_ports_scanned syn_probes port_range port_sample first_seen last_seen duration_sec</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+    <panel>
+      <chart>
+        <title>Port Scan Timeline - Unique Ports Probed per 2s</title>
+        <search><query>index=soc_lab sourcetype=soc_netflow | rex "IP (?&lt;src_ip&gt;\d+\.\d+\.\d+\.\d+)\.(?&lt;src_port&gt;\d+) &gt; (?&lt;dest_ip&gt;\d+\.\d+\.\d+\.\d+)\.(?&lt;dest_port&gt;\d+):" | bin _time span=2s | stats dc(dest_port) AS unique_ports_probed by _time | eval _time=strftime(_time,"%H:%M:%S")</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="charting.chart">line</option>
+        <option name="charting.legend.placement">bottom</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Panel 3 - EICAR Test Malware Hash Detections</title>
+        <search><query>index=soc_lab sourcetype=soc_malware_fim event_type=file_scan (sha256="275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f" OR md5="44d88612fea8a8f36de82e1278abb02f" OR signature="Eicar*") | table _time host file_path file_size sha256 md5 scanner verdict signature</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Triggered SOC Alerts (Activity -&gt; Triggered Alerts)</title>
+        <search><query>| rest /servicesNS/-/-/alerts/fired_alerts splunk_server=local | search title="SOC_Rule_*" | table title triggered_alert_count</query><earliest>$tr.earliest$</earliest><latest>$tr.latest$</latest></search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+</form>

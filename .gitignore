@@ -1,0 +1,5 @@
+.splunk_creds
+*.creds
+.victim_creds
+user-seed.conf
+*.tgz
